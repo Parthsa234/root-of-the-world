@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roof of the World</title>
+<meta name="claude:search" content="A cinematic 3D website and climbing game set in the Everest region. Giant names stand in the sky behind real satellite terrain. Choose Everest, Lhotse, Nuptse, Pumori, Ama Dablam or Makalu, see what it costs, pack the kit, walk to base camp, train with a Sherpa guide, then cross ladders, climb fixed ropes and walk the summit ridge. Or play Four on a Rope, a full expedition game in English and Hindi: train at base camp with Pasang, belay your friends over ladders, fix ice screws, manage oxygen, rescue a fallen teammate, turn back from a storm or raise the flags of Nepal and India on the summit. A 3D museum honours great Everest climbers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-view="load">
+<canvas id="gl" aria-label="3D view of the Everest region"></canvas>
+<div id="scrim"></div><div id="fade"></div>
+<svg id="lines" aria-hidden="true"></svg><div id="tags"></div>
+
+<section id="load"><div>
+  <h1>Roof of the World</h1>
+  <div class="lrow"><p id="ltext" role="status">Loading the Himalaya</p><div id="lv" class="pick" hidden><button data-l="en">English</button><button data-l="hi" lang="hi">हिन्दी</button></div><button id="enter" class="act" hidden>Go to the mountains</button></div>
+  <svg id="lsky" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 112L40 98L75 104L120 72L150 84L196 38L232 74L262 66L300 88L350 60L392 82L430 48L470 20L492 34L520 8L556 40L580 30L616 66L660 58L700 86L742 70L790 92L836 52L862 64L900 34L938 78L970 90L1000 108"/></svg>
+</div></section>
+
+<header id="top"><button id="home">Roof of the World</button><div><button id="bexp">The expedition</button><button id="bmus">Museum</button><button id="blang"></button><button id="bsound" aria-pressed="false">Sound off</button></div></header>
+<nav id="rope" aria-label="Chapters"></nav>
+
+<section id="atlas" class="view">
+  <h2>Which mountain do you want to climb?</h2>
+  <div id="skyline"></div>
+</section>
+<section id="story" class="view"><article id="beat" tabindex="-1"></article><div id="extra"></div><div id="next"></div></section>
+<section id="game" class="view">
+  <div id="hudtop"><b id="galt"></b><span id="gname"></span><i id="gprog"><i></i></i></div>
+  <div id="vit"><span>Strength<i><b id="ven"></b></i></span><span id="lox">Oxygen<i><b id="vox"></b></i></span><span id="lbr">Breath<i><b id="vbr"></b></i></span></div>
+  <div id="bal" hidden><i></i><span id="wind"></span></div>
+  <button id="prompt" hidden></button>
+  <div id="say" role="status"></div>
+  <div id="pad"><button data-k="left" aria-label="Left">◀</button><button data-k="fwd" aria-label="Forward">▲</button><button data-k="right" aria-label="Right">▶</button><button data-k="act">Clip</button></div>
+  <button id="quit">Leave the climb</button>
+</section>
+<section id="exp" class="view">
+  <div id="xh"><b id="xalt"></b><span id="xplace"></span><i id="xair"></i><p id="xobj"></p></div>
+  <div id="xteam"></div><div id="xox" hidden></div>
+  <div id="xtags" aria-hidden="true"></div><div id="xcard"></div><div id="xwind"></div>
+  <div id="xgauge" hidden><i></i><b></b><span></span></div>
+  <div id="xact"></div>
+  <div id="xflow" hidden><button data-k="f1">1</button><button data-k="f2">2</button><button data-k="f3">3</button></div>
+  <div id="xpad" hidden><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
+  <div id="xsay" role="status"></div>
+  <button id="xmenu"></button>
+</section>
+<section id="museum" class="view"><article id="mtext"></article><div id="mnav"><button id="mprev">Back</button><span id="mcount"></span><button id="mnext" class="act">Next</button></div></section>
+<div id="cut" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
